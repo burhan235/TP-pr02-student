@@ -1,0 +1,14 @@
+@use "variables" as v;
+@use "mixins" as m;
+ .header { background: v.$text; color: v.$surface; }
+.header__inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: v.$space; padding-block: v.$space; }
+.header nav { display: flex; flex-wrap: wrap; gap: v.$space; }
+.header a { color: v.$surface; }
+.intro { padding: (v.$space * 2) 0 v.$space; }
+.eyebrow { color: v.$accent; font-size: .8rem; font-weight: 700; letter-spacing: .06em; }
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: v.$space; align-items: start; position: relative; }
+.catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: v.$space; }
+.info { @include m.panel; padding: v.$space; margin-top: (v.$space * 2); }
+.footer { padding-block: (v.$space * 2); color: v.$muted; font-size: .9rem; }
+@media (max-width: v.$tablet) { .layout { grid-template-columns: minmax(0, 1fr); } .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filter-list { flex-direction: row; flex-wrap: wrap; } }
+@media (max-width: v.$mobile) { .catalog { grid-template-columns: minmax(0, 1fr); } .header__inner { align-items: flex-start; flex-direction: column; } }

@@ -1,0 +1,31 @@
+@use "variables" as v;
+@use "mixins" as m;
+ .filters { @include m.panel; padding: v.$space; }
+.filters p { color: v.$muted; font-size: .85rem; margin: v.$space 0 0; }
+.filter-list { display: flex; flex-direction: column; gap: 8px; }
+.filter-list label { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; border: 1px solid v.$border; cursor: pointer; }
+.filter-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.card { @include m.panel; overflow: hidden; min-width: 0; }
+.card {
+  img { width: 100%; }
+  &__body { padding: v.$space; }
+  &__category { color: v.$accent; font-weight: 700; font-size: .82rem; }
+  &__title { margin: 8px 0 12px; overflow-wrap: anywhere; }
+}
+.card__meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: .9rem; }
+.card__meta span { color: v.$muted; }
+
+#filter-0:checked ~ .filters label[for="filter-0"] { background: v.$accent; color: v.$surface; border-color: v.$accent; }
+#filter-0:focus-visible ~ .filters label[for="filter-0"] { @include m.focus; }
+
+#filter-1:checked ~ .filters label[for="filter-1"] { background: v.$accent; color: v.$surface; border-color: v.$accent; }
+#filter-1:focus-visible ~ .filters label[for="filter-1"] { @include m.focus; }
+#filter-1:checked ~ .catalog .card:not(.category-1) { display: none; }
+
+#filter-2:checked ~ .filters label[for="filter-2"] { background: v.$accent; color: v.$surface; border-color: v.$accent; }
+#filter-2:focus-visible ~ .filters label[for="filter-2"] { @include m.focus; }
+#filter-2:checked ~ .catalog .card:not(.category-2) { display: none; }
+
+#filter-3:checked ~ .filters label[for="filter-3"] { background: v.$accent; color: v.$surface; border-color: v.$accent; }
+#filter-3:focus-visible ~ .filters label[for="filter-3"] { @include m.focus; }
+#filter-3:checked ~ .catalog .card:not(.category-3) { display: none; }
